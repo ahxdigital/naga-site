@@ -1,0 +1,1125 @@
+/* ==========================================================================
+   Brand theme + base styles
+   --------------------------------------------------------------------------
+   All the colours and fonts live here as CSS variables, so the whole site
+   stays consistent and the brand can be retuned in one place.
+   ========================================================================== */
+
+:root {
+  /* Colours */
+  --cream: #f7f1e7; /* page background */
+  --cream-card: #fffdf9; /* lighter cards on the cream */
+  --red: #c83c20; /* primary accent (buttons, logo, prices) */
+  --red-dark: #ad3219; /* hover state for red buttons */
+  --ink: #221a14; /* near-black serif headings */
+  --text: #3c352e; /* normal body text */
+  --muted: #6f675d; /* secondary / description text */
+  --border: #e4dccc; /* subtle borders on pills and cards */
+  --green: #2f9e5b; /* "open now" dot */
+  --dark: #2b1b15; /* dark brown band + footer */
+  --dark-muted: #b3a99d; /* grey subtext on the dark band */
+
+  /* Fonts */
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* A gentle reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Centres each section's content and gives consistent side gutters. */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Top bar
+   ========================================================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  color: var(--red);
+}
+
+.brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  gap: 34px;
+}
+
+.nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--red);
+}
+
+/* ==========================================================================
+   Buttons (shared)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-red {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-red:hover {
+  background: var(--red-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+/* Basket button is a little more compact than the hero buttons. */
+.btn-basket {
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+  padding: 40px 0 72px;
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rating-pill .star {
+  color: var(--red);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 52px;
+  line-height: 1.08;
+  margin: 22px 0 18px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 430px;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* --- Hero image with the small price card on top --- */
+
+.hero-media {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  background: #3a2a22; /* warm fallback while the photo loads */
+  display: block;
+}
+
+.price-card {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  background: var(--cream-card);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.price-card .pc-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.price-card .pc-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Feature strip (dark brown band under the hero)
+   ========================================================================== */
+
+.feature-strip {
+  background: var(--dark);
+  color: #fff;
+}
+
+.feature-strip .container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.feature-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.feature-sub {
+  font-size: 13px;
+  color: var(--dark-muted);
+}
+
+/* ==========================================================================
+   Shared section bits (label + title used by several sections)
+   ========================================================================== */
+
+.section-label {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   Signature dishes
+   ========================================================================== */
+
+.signature {
+  background: #fff;
+  padding: 64px 0;
+}
+
+.signature-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.signature-note {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 280px;
+  text-align: right;
+}
+
+.dish-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.dish-card {
+  background: var(--cream-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dish-card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background: #3a2a22;
+}
+
+.dish-card-body {
+  padding: 18px;
+}
+
+.dish-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dish-card-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.badge-hot {
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+
+.dish-card-desc {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.dish-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dish-card-price {
+  font-family: var(--serif);
+  color: var(--red);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.btn-add {
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: #000;
+}
+
+/* ==========================================================================
+   Full menu
+   ========================================================================== */
+
+.fullmenu {
+  background: var(--cream);
+  padding: 64px 0;
+}
+
+.fullmenu .section-title {
+  margin-bottom: 24px;
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.menu-tab {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-tab:hover {
+  border-color: var(--ink);
+}
+
+.menu-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.menu-item-info {
+  min-width: 0;
+}
+
+.menu-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.menu-item-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.menu-item-price {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.btn-plus {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--red);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-plus:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+/* Dishes with options can't be added directly yet (picker is a later step). */
+.btn-plus:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-plus:disabled:hover {
+  background: var(--cream);
+  color: var(--red);
+  border-color: var(--border);
+}
+
+.menu-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.menu-more .btn {
+  background: #fff;
+}
+
+/* ==========================================================================
+   Set meals promo
+   ========================================================================== */
+
+.setmeals {
+  background: #fff;
+  padding: 8px 0 64px;
+}
+
+.setmeals-banner {
+  background: var(--red);
+  color: #fff;
+  border-radius: 18px;
+  padding: 44px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.setmeals-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.setmeals-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+
+.setmeals-line {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.setmeals-sub {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.btn-white:hover {
+  background: var(--cream);
+}
+
+/* ==========================================================================
+   Find us
+   ========================================================================== */
+
+.findus {
+  background: #fff;
+  padding: 56px 0 72px;
+}
+
+.findus-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.findus-address {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.findus-phone {
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.findus-phone-number {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.findus-phone-note {
+  color: var(--muted);
+}
+
+.findus-lines p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.findus-lines strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hours-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+
+.hours-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text);
+  padding: 6px 0;
+}
+
+.hours-day {
+  color: var(--muted);
+}
+
+.hours-time {
+  font-weight: 600;
+}
+
+.hours-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: #e7f3ea;
+  color: #1f7a45;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  background: var(--dark);
+  color: #fff;
+  padding: 44px 0;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.footer-brand-name {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 24px;
+  color: #fff;
+}
+
+.footer-brand-tag {
+  color: var(--dark-muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #efe7df;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--dark-muted);
+  font-size: 13px;
+}
+
+.footer-wf {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Basket page
+   ========================================================================== */
+
+.basket-page {
+  background: var(--cream);
+  min-height: 100vh;
+  padding-bottom: 56px;
+}
+
+/* A narrower centred column than the main site, to match the basket design. */
+.container-narrow {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.basket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 22px;
+  padding-bottom: 12px;
+}
+
+.basket-back {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.basket-back:hover {
+  color: var(--red);
+}
+
+.basket-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 34px;
+  margin-top: 10px;
+}
+
+.basket-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+
+/* --- Basket lines --- */
+
+.basket-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.basket-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.basket-line-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.basket-line-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.basket-line-options {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+/* The − [n] + quantity pill */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ece2d0;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.qty-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  color: var(--red);
+}
+
+.qty-num {
+  min-width: 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.basket-line-price {
+  font-family: var(--serif);
+  color: var(--red);
+  font-weight: 700;
+  font-size: 17px;
+  min-width: 56px;
+  text-align: right;
+}
+
+/* --- Add more items --- */
+
+.add-more {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 14px 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.add-more:hover {
+  border-color: var(--ink);
+}
+
+/* --- Totals card --- */
+
+.basket-totals {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 15px;
+}
+
+.totals-row span:first-child {
+  color: var(--muted);
+}
+
+.totals-row span:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Delivery "Free" in green (override the default value colour above). */
+.totals-free {
+  color: var(--green) !important;
+}
+
+.totals-grand span:first-child {
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.totals-grand span:last-child {
+  font-family: var(--serif);
+  color: var(--red);
+  font-weight: 800;
+  font-size: 20px;
+}
+
+/* --- Checkout button + footnote --- */
+
+.checkout-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.basket-foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.basket-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--muted);
+}
+
+.basket-empty .add-more {
+  max-width: 260px;
+  margin: 18px auto 0;
+}
+
+/* ==========================================================================
+   Options picker popup
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(34, 26, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--cream-card);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.modal-close:hover {
+  color: var(--ink);
+}
+
+.modal-body {
+  padding: 6px 22px;
+  overflow-y: auto;
+}
+
+.opt-group {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.opt-group:last-child {
+  border-bottom: none;
+}
+
+.opt-group-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.opt-group-hint {
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.opt-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opt-row input {
+  accent-color: var(--red);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.opt-name {
+  font-size: 15px;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.opt-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.modal-foot {
+  padding: 18px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-add {
+  width: 100%;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 16px;
+}
